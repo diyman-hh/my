@@ -12,11 +12,13 @@
 #import <XCTest/XCTest.h>
 
 #import "FBConfiguration.h"
+#import "FBOCREngine.h"
 #import "FBResponsePayload.h"
 #import "FBRoute.h"
 #import "FBRouteRequest.h"
 #import "FBScreenshot.h"
 #import "FBSession.h"
+#import "FBTouchMonitor.h"
 #import "FBXCodeCompatibility.h"
 #import "XCUIApplication+FBHelpers.h"
 #import "XCUIDevice+FBHelpers.h"
@@ -53,10 +55,20 @@
         respondWithTarget:self
                    action:@selector(handleGetPixel:)],
 
-    // OCR 识别
-    [[FBRoute POST:@"/wda/ocr/recognize"].withoutSession
+    // OCR 识别 (兼容 easyclick)
+    [[FBRoute POST:@"/wda/ocr"].withoutSession
         respondWithTarget:self
                    action:@selector(handleOCR:)],
+
+    // 查找文字 (兼容 easyclick)
+    [[FBRoute POST:@"/wda/findText"].withoutSession
+        respondWithTarget:self
+                   action:@selector(handleFindText:)],
+
+    // 找图
+    [[FBRoute POST:@"/wda/findImage"].withoutSession
+        respondWithTarget:self
+                   action:@selector(handleFindImage:)],
 
     // 长按
     [[FBRoute POST:@"/wda/longPress"].withoutSession
@@ -147,6 +159,17 @@
     [[FBRoute GET:@"/wda/app/info"].withoutSession
         respondWithTarget:self
                    action:@selector(handleAppInfo:)],
+
+    // 触摸事件监听
+    [[FBRoute POST:@"/wda/touch/start"].withoutSession
+        respondWithTarget:self
+                   action:@selector(handleTouchStart:)],
+    [[FBRoute POST:@"/wda/touch/stop"].withoutSession
+        respondWithTarget:self
+                   action:@selector(handleTouchStop:)],
+    [[FBRoute GET:@"/wda/touch/events"].withoutSession
+        respondWithTarget:self
+                   action:@selector(handleTouchEvents:)],
   ];
 }
 
@@ -453,72 +476,102 @@
 #pragma mark - OCR
 
 + (id<FBResponsePayload>)handleOCR:(FBRouteRequest *)request {
-  if (@available(iOS 13.0, *)) {
-    NSDictionary *region = request.arguments[@"region"];
-    NSArray *languages =
-        request.arguments[@"languages"] ?: @[ @"zh-Hans", @"en-US" ];
+  // Use FBOCREngine (NCNN + OpenCV)
+  NSError *error;
+  NSData *screenshotData =
+      [FBScreenshot takeInOriginalResolutionWithQuality:2 error:&error];
+  if (!screenshotData) {
+    return FBResponseWithUnknownError(error);
+  }
+  UIImage *screenshot = [UIImage imageWithData:screenshotData];
 
-    NSError *error;
-    NSData *screenshotData =
-        [FBScreenshot takeInOriginalResolutionWithQuality:2 error:&error];
-    if (!screenshotData) {
-      return FBResponseWithUnknownError(error);
-    }
+  NSArray<FBOCRTextResult *> *results;
+  NSDictionary *regionDict = request.arguments[@"region"];
+  if (regionDict) {
+    CGRect region = CGRectMake([regionDict[@"x"] doubleValue],
+                               [regionDict[@"y"] doubleValue],
+                               [regionDict[@"width"] doubleValue],
+                               [regionDict[@"height"] doubleValue]);
+    results = [[FBOCREngine sharedEngine] recognizeText:screenshot
+                                               inRegion:region];
+  } else {
+    results = [[FBOCREngine sharedEngine] recognizeText:screenshot];
+  }
 
-    UIImage *screenshot = [UIImage imageWithData:screenshotData];
-    CIImage *ciImage = [[CIImage alloc] initWithImage:screenshot];
+  NSMutableArray *jsonResults = [NSMutableArray array];
+  for (FBOCRTextResult *res in results) {
+    [jsonResults addObject:[res toDictionary]];
+  }
 
-    if (region) {
-      CGFloat x = [region[@"x"] floatValue];
-      CGFloat y = [region[@"y"] floatValue];
-      CGFloat w = [region[@"width"] floatValue];
-      CGFloat h = [region[@"height"] floatValue];
-      CGFloat imgH = screenshot.size.height;
-      ciImage =
-          [ciImage imageByCroppingToRect:CGRectMake(x, imgH - y - h, w, h)];
-    }
+  return FBResponseWithObject(@{@"texts" : jsonResults});
+}
 
-    __block NSMutableArray *results = [NSMutableArray array];
++ (id<FBResponsePayload>)handleFindText:(FBRouteRequest *)request {
+  NSString *text = request.arguments[@"text"];
+  if (!text) {
+    return FBResponseWithStatus([FBCommandStatus
+        invalidArgumentErrorWithMessage:@"Missing 'text' parameter"
+                              traceback:nil]);
+  }
 
-    VNRecognizeTextRequest *textRequest = [[VNRecognizeTextRequest alloc]
-        initWithCompletionHandler:^(VNRequest *req, NSError *err) {
-          for (VNRecognizedTextObservation *observation in req.results) {
-            VNRecognizedText *topCandidate =
-                [observation topCandidates:1].firstObject;
-            if (topCandidate) {
-              CGRect box = observation.boundingBox;
-              CGFloat imgW = screenshot.size.width;
-              CGFloat imgH = screenshot.size.height;
+  NSError *error;
+  NSData *screenshotData =
+      [FBScreenshot takeInOriginalResolutionWithQuality:2 error:&error];
+  if (!screenshotData) {
+    return FBResponseWithUnknownError(error);
+  }
+  UIImage *screenshot = [UIImage imageWithData:screenshotData];
 
-              [results addObject:@{
-                @"text" : topCandidate.string,
-                @"confidence" : @(topCandidate.confidence),
-                @"x" : @(box.origin.x * imgW),
-                @"y" : @((1 - box.origin.y - box.size.height) * imgH),
-                @"width" : @(box.size.width * imgW),
-                @"height" : @(box.size.height * imgH)
-              }];
-            }
-          }
-        }];
+  FBOCRTextResult *result = [[FBOCREngine sharedEngine] findText:text
+                                                         inImage:screenshot];
 
-    textRequest.recognitionLevel = VNRequestTextRecognitionLevelAccurate;
-    textRequest.recognitionLanguages = languages;
-    textRequest.usesLanguageCorrection = YES;
+  if (result) {
+    return FBResponseWithObject(
+        @{@"found" : @YES, @"result" : [result toDictionary]});
+  } else {
+    return FBResponseWithObject(@{@"found" : @NO});
+  }
+}
 
-    VNImageRequestHandler *handler =
-        [[VNImageRequestHandler alloc] initWithCIImage:ciImage options:@{}];
-    [handler performRequests:@[ textRequest ] error:&error];
++ (id<FBResponsePayload>)handleFindImage:(FBRouteRequest *)request {
+  NSString *templateBase64 = request.arguments[@"template"];
+  NSNumber *threshold = request.arguments[@"threshold"] ?: @(0.8);
 
-    if (error) {
-      return FBResponseWithUnknownError(error);
-    }
+  if (!templateBase64) {
+    return FBResponseWithStatus([FBCommandStatus
+        invalidArgumentErrorWithMessage:@"Missing 'template' parameter (base64)"
+                              traceback:nil]);
+  }
 
-    return FBResponseWithObject(@{@"results" : results});
+  NSData *templateData = [[NSData alloc]
+      initWithBase64EncodedString:templateBase64
+                          options:NSDataBase64DecodingIgnoreUnknownCharacters];
+  UIImage *templateImage = [UIImage imageWithData:templateData];
+  if (!templateImage) {
+    return FBResponseWithStatus([FBCommandStatus
+        invalidArgumentErrorWithMessage:@"Invalid template image data"
+                              traceback:nil]);
+  }
+
+  NSError *error;
+  NSData *screenshotData =
+      [FBScreenshot takeInOriginalResolutionWithQuality:2 error:&error];
+  if (!screenshotData) {
+    return FBResponseWithUnknownError(error);
+  }
+  UIImage *screenshot = [UIImage imageWithData:screenshotData];
+
+  NSDictionary *result =
+      [[FBOCREngine sharedEngine] findImage:templateImage
+                                    inImage:screenshot
+                                  threshold:threshold.floatValue];
+
+  if (result) {
+    return FBResponseWithObject(@{@"value" : result});
   } else {
     return FBResponseWithStatus([FBCommandStatus
-        unsupportedOperationErrorWithMessage:@"OCR requires iOS 13+"
-                                   traceback:nil]);
+        unknownErrorWithMessage:@"Find image failed"
+                      traceback:nil]);
   }
 }
 
@@ -1215,6 +1268,40 @@
       @"height" : @(app.frame.size.height)
     }
   });
+}
+
+#pragma mark - Touch Monitoring
+
++ (id<FBResponsePayload>)handleTouchStart:(FBRouteRequest *)request {
+  FBTouchMonitor *monitor = [FBTouchMonitor sharedMonitor];
+  BOOL success = [monitor startMonitoring];
+
+  return FBResponseWithObject(@{
+    @"success" : @(success),
+    @"message" : success
+        ? @"Touch monitoring started"
+        : @"Failed to start touch monitoring (APIs may not be available)"
+  });
+}
+
++ (id<FBResponsePayload>)handleTouchStop:(FBRouteRequest *)request {
+  FBTouchMonitor *monitor = [FBTouchMonitor sharedMonitor];
+  [monitor stopMonitoring];
+
+  return FBResponseWithObject(
+      @{@"success" : @(YES), @"message" : @"Touch monitoring stopped"});
+}
+
++ (id<FBResponsePayload>)handleTouchEvents:(FBRouteRequest *)request {
+  FBTouchMonitor *monitor = [FBTouchMonitor sharedMonitor];
+
+  // Check if we should clear events after reading
+  BOOL peek = [request.arguments[@"peek"] boolValue];
+  NSArray *events =
+      peek ? [monitor peekRecentEvents] : [monitor getRecentEvents];
+
+  return FBResponseWithObject(
+      @{@"monitoring" : @(monitor.isMonitoring), @"events" : events});
 }
 
 #pragma mark - Helper Methods

@@ -163,56 +163,68 @@ class ECWDA:
     # ========== 滑动函数 ==========
     
     def swipe(self, from_x: int, from_y: int, to_x: int, to_y: int, 
-              duration: float = 0.5) -> bool:
+              duration: float = 0.3) -> bool:
         """
-        滑动操作
+        滑动操作 - 使用 W3C Touch Actions
         
         Args:
             from_x: 起始 X 坐标
             from_y: 起始 Y 坐标
             to_x: 结束 X 坐标
             to_y: 结束 Y 坐标
-            duration: 滑动时间（秒）
+            duration: 滑动持续时间（秒）
             
         Returns:
             bool: 是否成功
         """
         self._ensure_session()
         try:
+            # 使用 W3C Touch Actions
+            actions = {
+                "actions": [
+                    {
+                        "type": "pointer",
+                        "id": "finger1",
+                        "parameters": {"pointerType": "touch"},
+                        "actions": [
+                            {"type": "pointerMove", "duration": 0, "x": from_x, "y": from_y},
+                            {"type": "pointerDown", "button": 0},
+                            {"type": "pause", "duration": 10},  # 很短的暂停，避免长按
+                            {"type": "pointerMove", "duration": int(duration * 1000), "x": to_x, "y": to_y},
+                            {"type": "pointerUp", "button": 0}
+                        ]
+                    }
+                ]
+            }
             resp = requests.post(
-                f"{self.base_url}/session/{self.session_id}/wda/dragFromToForDuration",
-                json={
-                    "fromX": from_x,
-                    "fromY": from_y,
-                    "toX": to_x,
-                    "toY": to_y,
-                    "duration": duration
-                },
-                timeout=self.timeout + duration
+                f"{self.base_url}/session/{self.session_id}/actions",
+                json=actions,
+                timeout=self.timeout + duration + 5
             )
             return resp.status_code == 200
-        except:
+        except Exception as e:
+            print(f"Swipe error: {e}")
             return False
     
-    def swipe_up(self, duration: float = 0.5) -> bool:
+    def swipe_up(self, duration: float = 0.3) -> bool:
         """向上滑动"""
         cx = self.screen_width // 2
         return self.swipe(cx, int(self.screen_height * 0.7), 
                          cx, int(self.screen_height * 0.3), duration)
     
-    def swipe_down(self, duration: float = 0.5) -> bool:
+    def swipe_down(self, duration: float = 0.3) -> bool:
         """向下滑动"""
         cx = self.screen_width // 2
         return self.swipe(cx, int(self.screen_height * 0.3), 
                          cx, int(self.screen_height * 0.7), duration)
     
-    def swipe_left(self, duration: float = 0.5) -> bool:
+    def swipe_left(self, duration: float = 0.3) -> bool:
         """向左滑动"""
         cy = self.screen_height // 2
         return self.swipe(int(self.screen_width * 0.8), cy,
                          int(self.screen_width * 0.2), cy, duration)
     
-    def swipe_right(self, duration: float = 0.5) -> bool:
+    def swipe_right(self, duration: float = 0.3) -> bool:
         """向右滑动"""
         cy = self.screen_height // 2
         return self.swipe(int(self.screen_width * 0.2), cy,
@@ -1388,6 +1400,93 @@ class ECWDA:
             return resp.json().get("value", {})
         except:
             return {}
+    
+    # ========== 触摸监听 ==========
+    
+    def start_touch_monitor(self) -> bool:
+        """
+        开始监听设备触摸事件
+        
+        注意：此功能使用私有 API，可能在某些设备/iOS 版本上不可用
+        
+        Returns:
+            bool: 是否成功启动监听
+        """
+        try:
+            resp = requests.post(
+                f"{self.base_url}/wda/touch/start",
+                timeout=self.timeout
+            )
+            if resp.status_code == 200:
+                data = resp.json().get("value", {})
+                return data.get("success", False)
+            return False
+        except:
+            return False
+    
+    def stop_touch_monitor(self) -> bool:
+        """
+        停止监听设备触摸事件
+        
+        Returns:
+            bool: 是否成功停止监听
+        """
+        try:
+            resp = requests.post(
+                f"{self.base_url}/wda/touch/stop",
+                timeout=self.timeout
+            )
+            return resp.status_code == 200
+        except:
+            return False
+    
+    def get_touch_events(self, peek: bool = False) -> List[Dict]:
+        """
+        获取最近的触摸事件
+        
+        Args:
+            peek: 如果为 True，不清除事件缓冲区；否则获取后清除
+            
+        Returns:
+            触摸事件列表，每个事件包含：
+            - type: "down" / "move" / "up"
+            - x: X 坐标
+            - y: Y 坐标
+            - timestamp: 时间戳
+        """
+        try:
+            params = {"peek": "true"} if peek else {}
+            resp = requests.get(
+                f"{self.base_url}/wda/touch/events",
+                params=params,
+                timeout=self.timeout
+            )
+            if resp.status_code == 200:
+                data = resp.json().get("value", {})
+                return data.get("events", [])
+            return []
+        except:
+            return []
+    
+    def is_touch_monitoring(self) -> bool:
+        """
+        检查是否正在监听触摸事件
+        
+        Returns:
+            bool: 是否正在监听
+        """
+        try:
+            resp = requests.get(
+                f"{self.base_url}/wda/touch/events",
+                params={"peek": "true"},
+                timeout=self.timeout
+            )
+            if resp.status_code == 200:
+                data = resp.json().get("value", {})
+                return data.get("monitoring", False)
+            return False
+        except:
+            return False
 
 
 # 便捷函数

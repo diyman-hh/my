@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0B40460A871534D2593EABB8 /* crnn_lite_op.bin in Resources */ = {isa = PBXBuildFile; fileRef = 3817407A8C5C158B5819FD0E /* crnn_lite_op.bin */; };
 		0E0413382DF1E15100AF007C /* XCUIElement+FBMinMax.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E0413372DF1E15100AF007C /* XCUIElement+FBMinMax.m */; };
 		0E0413392DF1E15100AF007C /* XCUIElement+FBMinMax.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E0413372DF1E15100AF007C /* XCUIElement+FBMinMax.m */; };
 		0E04133B2DF1E15900AF007C /* XCUIElement+FBMinMax.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E04133A2DF1E15900AF007C /* XCUIElement+FBMinMax.h */; };
@@ -41,11 +42,15 @@
 		315A15012518CB8700A3A064 /* TouchableView.m in Sources */ = {isa = PBXBuildFile; fileRef = 315A15002518CB8700A3A064 /* TouchableView.m */; };
 		315A15072518CC2800A3A064 /* TouchSpotView.m in Sources */ = {isa = PBXBuildFile; fileRef = 315A15062518CC2800A3A064 /* TouchSpotView.m */; };
 		315A150A2518D6F400A3A064 /* TouchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 315A15092518D6F400A3A064 /* TouchViewController.m */; };
+		32A142299E41EC3E66E8339B /* angle_op.bin in Resources */ = {isa = PBXBuildFile; fileRef = F3474ED7A59EFF817605DE23 /* angle_op.bin */; };
+		32A34AE79441BC34E1F1890C /* FBOCREngine.h in Headers */ = {isa = PBXBuildFile; fileRef = 097D41E7AF796E5DBE9A1275 /* FBOCREngine.h */; };
 		366D4B85B11B3ED837737875 /* FBWebServerParams.m in Sources */ = {isa = PBXBuildFile; fileRef = 9711425683193C3275CDC288 /* FBWebServerParams.m */; };
+		483F4EC58C0F9D9678906AC3 /* dbnet_op.bin in Resources */ = {isa = PBXBuildFile; fileRef = 71A24BD780008A697F0D11BB /* dbnet_op.bin */; };
 		4B8844E384448CE9F6E87CFA /* XCUIApplication+FBFocused.m in Sources */ = {isa = PBXBuildFile; fileRef = BBE34FA9947AD26AEE98A179 /* XCUIApplication+FBFocused.m */; };
 		59704BC490326B56FDAFCBBE /* FBWebServerParams.h in Headers */ = {isa = PBXBuildFile; fileRef = 73B040D98867884F0BD3C6C1 /* FBWebServerParams.h */; };
 		5A9549D69F240C81D72B72C2 /* FBECWDACommands.m in Sources */ = {isa = PBXBuildFile; fileRef = DC3241DEAC93B5774287DD2C /* FBECWDACommands.m */; };
 		5B174BD199C248253B3EBFAB /* XCUIApplication+FBFocused.h in Headers */ = {isa = PBXBuildFile; fileRef = 780D4CF69A9163F77859D80C /* XCUIApplication+FBFocused.h */; };
+		5D5F4FF5A1F34DA8C85B2167 /* ncnn_keys.txt in Resources */ = {isa = PBXBuildFile; fileRef = 1E854F779E1249EC911589C6 /* ncnn_keys.txt */; };
 		6385F4A7220A40760095BBDB /* XCUIApplicationProcessDelay.m in Sources */ = {isa = PBXBuildFile; fileRef = 6385F4A5220A40760095BBDB /* XCUIApplicationProcessDelay.m */; };
 		63CCF91221ECE4C700E94ABD /* FBImageProcessor.h in Headers */ = {isa = PBXBuildFile; fileRef = 63CCF91021ECE4C700E94ABD /* FBImageProcessor.h */; };
 		63CCF91321ECE4C700E94ABD /* FBImageProcessor.m in Sources */ = {isa = PBXBuildFile; fileRef = 63CCF91121ECE4C700E94ABD /* FBImageProcessor.m */; };
@@ -474,6 +479,7 @@
 		71B155E123080CA600646AFB /* FBProtocolHelpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 71B155DE23080CA600646AFB /* FBProtocolHelpers.m */; };
 		71B49EC71ED1A58100D51AD6 /* XCUIElement+FBUID.h in Headers */ = {isa = PBXBuildFile; fileRef = 71B49EC51ED1A58100D51AD6 /* XCUIElement+FBUID.h */; };
 		71B49EC81ED1A58100D51AD6 /* XCUIElement+FBUID.m in Sources */ = {isa = PBXBuildFile; fileRef = 71B49EC61ED1A58100D51AD6 /* XCUIElement+FBUID.m */; };
+		71B94E0A9AD0BB8456C450A8 /* FBOCREngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = D6FD4EA3BADAE8550C1E708B /* FBOCREngine.mm */; };
 		71BB58DE2B9631B700CB9BFE /* FBVideoRecordingTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 71BB58DD2B9631B700CB9BFE /* FBVideoRecordingTests.m */; };
 		71BB58E12B9631F100CB9BFE /* FBScreenRecordingPromise.h in Headers */ = {isa = PBXBuildFile; fileRef = 71BB58DF2B9631F100CB9BFE /* FBScreenRecordingPromise.h */; };
 		71BB58E22B9631F100CB9BFE /* FBScreenRecordingPromise.h in Headers */ = {isa = PBXBuildFile; fileRef = 71BB58DF2B9631F100CB9BFE /* FBScreenRecordingPromise.h */; };
@@ -553,12 +559,14 @@
 		B316351D2DDF0CF5007D9317 /* FBAccessibilityTraits.m in Sources */ = {isa = PBXBuildFile; fileRef = B316351B2DDF0CF5007D9317 /* FBAccessibilityTraits.m */; };
 		B316351F2DDF0D0B007D9317 /* FBAccessibilityTraits.h in Headers */ = {isa = PBXBuildFile; fileRef = B316351E2DDF0D0B007D9317 /* FBAccessibilityTraits.h */; };
 		B31635202DDF0D0B007D9317 /* FBAccessibilityTraits.h in Headers */ = {isa = PBXBuildFile; fileRef = B316351E2DDF0D0B007D9317 /* FBAccessibilityTraits.h */; };
+		BB834A68B86C9B0F89B271BF /* FBTouchMonitor.h in Headers */ = {isa = PBXBuildFile; fileRef = 02A44E6BA07E3B998BEC9679 /* FBTouchMonitor.h */; };
 		C3214EF7BFE90A4875506084 /* FBECWDACommands.h in Headers */ = {isa = PBXBuildFile; fileRef = 7A8D46E98524C72C93B62E00 /* FBECWDACommands.h */; };
 		C845206222D5E79400EA68CB /* FBUnattachedAppLauncher.h in Headers */ = {isa = PBXBuildFile; fileRef = C8FB547722D4C1FC00B69954 /* FBUnattachedAppLauncher.h */; };
 		C845206322D5E79700EA68CB /* FBUnattachedAppLauncher.m in Sources */ = {isa = PBXBuildFile; fileRef = C8FB547822D4C1FC00B69954 /* FBUnattachedAppLauncher.m */; };
 		C8FB547422D3949C00B69954 /* LSApplicationWorkspace.h in Headers */ = {isa = PBXBuildFile; fileRef = C8FB547322D3949C00B69954 /* LSApplicationWorkspace.h */; };
 		C8FB547922D4C1FC00B69954 /* FBUnattachedAppLauncher.h in Headers */ = {isa = PBXBuildFile; fileRef = C8FB547722D4C1FC00B69954 /* FBUnattachedAppLauncher.h */; };
 		C8FB547A22D4C1FC00B69954 /* FBUnattachedAppLauncher.m in Sources */ = {isa = PBXBuildFile; fileRef = C8FB547822D4C1FC00B69954 /* FBUnattachedAppLauncher.m */; };
+		DC4246318816C1C5C9256ED0 /* FBTouchMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = 82CA4BE59E988F2FF6EDFA26 /* FBTouchMonitor.m */; };
 		E444DC65249131890060D7EB /* HTTPErrorResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = E444DC59249131880060D7EB /* HTTPErrorResponse.h */; };
 		E444DC67249131890060D7EB /* HTTPDataResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = E444DC5B249131880060D7EB /* HTTPDataResponse.m */; };
 		E444DC6C249131890060D7EB /* HTTPDataResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = E444DC60249131890060D7EB /* HTTPDataResponse.h */; };
@@ -832,6 +840,16 @@
 		F59CD6D52EF16E5E00F91287 /* XCUIElement+FBCustomActions.m in Sources */ = {isa = PBXBuildFile; fileRef = F59CD6D32EF16E5E00F91287 /* XCUIElement+FBCustomActions.m */; };
 		F59CD6D62EF16E5E00F91287 /* XCUIElement+FBCustomActions.h in Headers */ = {isa = PBXBuildFile; fileRef = F59CD6D22EF16E5E00F91287 /* XCUIElement+FBCustomActions.h */; };
 		F59CD6D72EF16E5E00F91287 /* XCUIElement+FBCustomActions.m in Sources */ = {isa = PBXBuildFile; fileRef = F59CD6D32EF16E5E00F91287 /* XCUIElement+FBCustomActions.m */; };
+		F8B642CAB249462290B14290 /* agent_url.txt in Resources */ = {isa = PBXBuildFile; fileRef = 31544EEF98BBED583D20610A /* agent_url.txt */; };
+		0DB31EB0F25E4F3A8FF8F97C /* ncnn_PP_OCRv5_mobile_det.ncnn.bin in Resources */ = {isa = PBXBuildFile; fileRef = 755C03AA9D014F77A2EAB45B /* ncnn_PP_OCRv5_mobile_det.ncnn.bin */; };
+		E7DBCECA3BC84F60B98EDDAC /* ncnn_PP_OCRv5_mobile_det.ncnn.param in Resources */ = {isa = PBXBuildFile; fileRef = F97379782DE64AAFAE60DC76 /* ncnn_PP_OCRv5_mobile_det.ncnn.param */; };
+		17078967A2344CA2863EC2FE /* ncnn_PP_OCRv5_mobile_rec.ncnn.bin in Resources */ = {isa = PBXBuildFile; fileRef = ADF9B81D3333453BAE1897B9 /* ncnn_PP_OCRv5_mobile_rec.ncnn.bin */; };
+		B54E8404A57745D885DD95C0 /* ncnn_PP_OCRv5_mobile_rec.ncnn.param in Resources */ = {isa = PBXBuildFile; fileRef = CE40E3ECDC3445A48D314489 /* ncnn_PP_OCRv5_mobile_rec.ncnn.param */; };
+		C21AF99A08754C5789B94C95 /* ch_PP-OCRv5_mobile_det.onnx in Resources */ = {isa = PBXBuildFile; fileRef = 2D394D86E1C64F77A4DEA851 /* ch_PP-OCRv5_mobile_det.onnx */; };
+		D250EB5E7B4F43D1AE5F9517 /* ch_PP-OCRv5_rec_mobile_infer.onnx in Resources */ = {isa = PBXBuildFile; fileRef = 46E02F6C89BA45B89CF83EE5 /* ch_PP-OCRv5_rec_mobile_infer.onnx */; };
+		9E3940213F1C47AD9A81D41C /* ch_ppocr_mobile_v2.0_cls_infer.onnx in Resources */ = {isa = PBXBuildFile; fileRef = F392294B2ED94F408F5D2B36 /* ch_ppocr_mobile_v2.0_cls_infer.onnx */; };
+		2B59ED2D7E414E9884BE65A7 /* ppocrv5_mobile_labels.txt in Resources */ = {isa = PBXBuildFile; fileRef = 31C19FC11F874917A2C06551 /* ppocrv5_mobile_labels.txt */; };
+		45F136EC6FFE4760ABA851E6 /* agent_port.txt in Resources */ = {isa = PBXBuildFile; fileRef = AF9A78D2AB14481A89F5850F /* agent_port.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -933,6 +951,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		02A44E6BA07E3B998BEC9679 /* FBTouchMonitor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = FBTouchMonitor.h; path = WebDriverAgentLib/Utilities/FBTouchMonitor.h; sourceTree = SOURCE_ROOT; };
+		097D41E7AF796E5DBE9A1275 /* FBOCREngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = FBOCREngine.h; path = WebDriverAgentLib/Utilities/FBOCREngine.h; sourceTree = SOURCE_ROOT; };
 		0E0413372DF1E15100AF007C /* XCUIElement+FBMinMax.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "XCUIElement+FBMinMax.m"; sourceTree = "<group>"; };
 		0E04133A2DF1E15900AF007C /* XCUIElement+FBMinMax.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "XCUIElement+FBMinMax.h"; sourceTree = "<group>"; };
 		1357E295233D05240054BDB8 /* XCUIHitPointResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XCUIHitPointResult.h; sourceTree = "<group>"; };
@@ -951,12 +971,15 @@
 		13FFF2F0287DBEE600E561E4 /* XCElementSnapshotDouble.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XCElementSnapshotDouble.h; sourceTree = "<group>"; };
 		13FFF2F1287DBEE600E561E4 /* XCElementSnapshotDouble.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XCElementSnapshotDouble.m; sourceTree = "<group>"; };
 		1BA7DD8C206D694B007C7C26 /* XCTElementSetTransformer-Protocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "XCTElementSetTransformer-Protocol.h"; sourceTree = "<group>"; };
+		1E854F779E1249EC911589C6 /* ncnn_keys.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = ncnn_keys.txt; path = ncnn_keys.txt; sourceTree = "<group>"; };
+		31544EEF98BBED583D20610A /* agent_url.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = agent_url.txt; path = agent_url.txt; sourceTree = "<group>"; };
 		315A14FF2518CB8700A3A064 /* TouchableView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TouchableView.h; sourceTree = "<group>"; };
 		315A15002518CB8700A3A064 /* TouchableView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TouchableView.m; sourceTree = "<group>"; };
 		315A15052518CC2800A3A064 /* TouchSpotView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TouchSpotView.h; sourceTree = "<group>"; };
 		315A15062518CC2800A3A064 /* TouchSpotView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TouchSpotView.m; sourceTree = "<group>"; };
 		315A15082518D6F400A3A064 /* TouchViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TouchViewController.h; sourceTree = "<group>"; };
 		315A15092518D6F400A3A064 /* TouchViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TouchViewController.m; sourceTree = "<group>"; };
+		3817407A8C5C158B5819FD0E /* crnn_lite_op.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = crnn_lite_op.bin; path = crnn_lite_op.bin; sourceTree = "<group>"; };
 		44757A831D42CE8300ECF35E /* XCUIDeviceRotationTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XCUIDeviceRotationTests.m; sourceTree = "<group>"; };
 		631B523421F6174300625362 /* FBImageProcessorTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBImageProcessorTests.m; sourceTree = "<group>"; };
 		633E904A220DEE7F007CADF9 /* XCUIApplicationProcessDelay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XCUIApplicationProcessDelay.h; sourceTree = "<group>"; };
@@ -1073,6 +1096,7 @@
 		71A224E31DE2F56600844D55 /* NSPredicate+FBFormat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "NSPredicate+FBFormat.h"; path = "../Utilities/NSPredicate+FBFormat.h"; sourceTree = "<group>"; };
 		71A224E41DE2F56600844D55 /* NSPredicate+FBFormat.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "NSPredicate+FBFormat.m"; path = "../Utilities/NSPredicate+FBFormat.m"; sourceTree = "<group>"; };
 		71A224E71DE326C500844D55 /* NSPredicateFBFormatTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSPredicateFBFormatTests.m; sourceTree = "<group>"; };
+		71A24BD780008A697F0D11BB /* dbnet_op.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = dbnet_op.bin; path = dbnet_op.bin; sourceTree = "<group>"; };
 		71A5C67129A4F39600421C37 /* XCTIssue+FBPatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "XCTIssue+FBPatcher.h"; sourceTree = "<group>"; };
 		71A5C67229A4F39600421C37 /* XCTIssue+FBPatcher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "XCTIssue+FBPatcher.m"; sourceTree = "<group>"; };
 		71A7EAF31E20516B001DA4F2 /* XCUIElement+FBClassChain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "XCUIElement+FBClassChain.h"; sourceTree = "<group>"; };
@@ -1123,6 +1147,7 @@
 		73B040D98867884F0BD3C6C1 /* FBWebServerParams.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = FBWebServerParams.h; path = WebDriverAgentLib/Utilities/FBWebServerParams.h; sourceTree = SOURCE_ROOT; };
 		780D4CF69A9163F77859D80C /* XCUIApplication+FBFocused.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "XCUIApplication+FBFocused.h"; path = "WebDriverAgentLib/Categories/XCUIApplication+FBFocused.h"; sourceTree = SOURCE_ROOT; };
 		7A8D46E98524C72C93B62E00 /* FBECWDACommands.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = FBECWDACommands.h; path = WebDriverAgentLib/Commands/FBECWDACommands.h; sourceTree = SOURCE_ROOT; };
+		82CA4BE59E988F2FF6EDFA26 /* FBTouchMonitor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = FBTouchMonitor.m; path = WebDriverAgentLib/Utilities/FBTouchMonitor.m; sourceTree = SOURCE_ROOT; };
 		9711425683193C3275CDC288 /* FBWebServerParams.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = FBWebServerParams.m; path = WebDriverAgentLib/Utilities/FBWebServerParams.m; sourceTree = SOURCE_ROOT; };
 		AABBCCDDEEFF001122334455 /* SceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		AABBCCDDEEFF001122334456 /* SceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
@@ -1148,6 +1173,7 @@
 		C8FB547322D3949C00B69954 /* LSApplicationWorkspace.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LSApplicationWorkspace.h; sourceTree = "<group>"; };
 		C8FB547722D4C1FC00B69954 /* FBUnattachedAppLauncher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FBUnattachedAppLauncher.h; sourceTree = "<group>"; };
 		C8FB547822D4C1FC00B69954 /* FBUnattachedAppLauncher.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FBUnattachedAppLauncher.m; sourceTree = "<group>"; };
+		D6FD4EA3BADAE8550C1E708B /* FBOCREngine.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = FBOCREngine.mm; path = WebDriverAgentLib/Utilities/FBOCREngine.mm; sourceTree = SOURCE_ROOT; };
 		DC3241DEAC93B5774287DD2C /* FBECWDACommands.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = FBECWDACommands.m; path = WebDriverAgentLib/Commands/FBECWDACommands.m; sourceTree = SOURCE_ROOT; };
 		E444DC59249131880060D7EB /* HTTPErrorResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HTTPErrorResponse.h; path = WebDriverAgentLib/Vendor/CocoaHTTPServer/Responses/HTTPErrorResponse.h; sourceTree = SOURCE_ROOT; };
 		E444DC5B249131880060D7EB /* HTTPDataResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HTTPDataResponse.m; path = WebDriverAgentLib/Vendor/CocoaHTTPServer/Responses/HTTPDataResponse.m; sourceTree = SOURCE_ROOT; };
@@ -1420,8 +1446,18 @@
 		EEE9B4701CD02B88009D2030 /* FBRunLoopSpinner.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBRunLoopSpinner.h; sourceTree = "<group>"; };
 		EEE9B4711CD02B88009D2030 /* FBRunLoopSpinner.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBRunLoopSpinner.m; sourceTree = "<group>"; };
 		EEF9882A1C486603005CA669 /* WebDriverAgentRunner.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WebDriverAgentRunner.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3474ED7A59EFF817605DE23 /* angle_op.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = angle_op.bin; path = angle_op.bin; sourceTree = "<group>"; };
 		F59CD6D22EF16E5E00F91287 /* XCUIElement+FBCustomActions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "XCUIElement+FBCustomActions.h"; sourceTree = "<group>"; };
 		F59CD6D32EF16E5E00F91287 /* XCUIElement+FBCustomActions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "XCUIElement+FBCustomActions.m"; sourceTree = "<group>"; };
+		755C03AA9D014F77A2EAB45B /* ncnn_PP_OCRv5_mobile_det.ncnn.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = ncnn_PP_OCRv5_mobile_det.ncnn.bin; path = ncnn_PP_OCRv5_mobile_det.ncnn.bin; sourceTree = "<group>"; };
+		F97379782DE64AAFAE60DC76 /* ncnn_PP_OCRv5_mobile_det.ncnn.param */ = {isa = PBXFileReference; lastKnownFileType = text; name = ncnn_PP_OCRv5_mobile_det.ncnn.param; path = ncnn_PP_OCRv5_mobile_det.ncnn.param; sourceTree = "<group>"; };
+		ADF9B81D3333453BAE1897B9 /* ncnn_PP_OCRv5_mobile_rec.ncnn.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = ncnn_PP_OCRv5_mobile_rec.ncnn.bin; path = ncnn_PP_OCRv5_mobile_rec.ncnn.bin; sourceTree = "<group>"; };
+		CE40E3ECDC3445A48D314489 /* ncnn_PP_OCRv5_mobile_rec.ncnn.param */ = {isa = PBXFileReference; lastKnownFileType = text; name = ncnn_PP_OCRv5_mobile_rec.ncnn.param; path = ncnn_PP_OCRv5_mobile_rec.ncnn.param; sourceTree = "<group>"; };
+		2D394D86E1C64F77A4DEA851 /* ch_PP-OCRv5_mobile_det.onnx */ = {isa = PBXFileReference; lastKnownFileType = file; name = ch_PP-OCRv5_mobile_det.onnx; path = ch_PP-OCRv5_mobile_det.onnx; sourceTree = "<group>"; };
+		46E02F6C89BA45B89CF83EE5 /* ch_PP-OCRv5_rec_mobile_infer.onnx */ = {isa = PBXFileReference; lastKnownFileType = file; name = ch_PP-OCRv5_rec_mobile_infer.onnx; path = ch_PP-OCRv5_rec_mobile_infer.onnx; sourceTree = "<group>"; };
+		F392294B2ED94F408F5D2B36 /* ch_ppocr_mobile_v2.0_cls_infer.onnx */ = {isa = PBXFileReference; lastKnownFileType = file; name = ch_ppocr_mobile_v2.0_cls_infer.onnx; path = ch_ppocr_mobile_v2.0_cls_infer.onnx; sourceTree = "<group>"; };
+		31C19FC11F874917A2C06551 /* ppocrv5_mobile_labels.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = ppocrv5_mobile_labels.txt; path = ppocrv5_mobile_labels.txt; sourceTree = "<group>"; };
+		AF9A78D2AB14481A89F5850F /* agent_port.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = agent_port.txt; path = agent_port.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1520,6 +1556,7 @@
 			isa = PBXGroup;
 			children = (
 				EEDBEBBA1CB2681900A790A2 /* WebDriverAgent.bundle */,
+				9AB3494F9501D0CB4F4E4AD2 /* OCR */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1658,6 +1695,28 @@
 			);
 			path = PrivateHeaders;
 			sourceTree = "<group>";
+		};
+		9AB3494F9501D0CB4F4E4AD2 /* OCR */ = {
+			isa = PBXGroup;
+			children = (
+				71A24BD780008A697F0D11BB /* dbnet_op.bin */,
+				1E854F779E1249EC911589C6 /* ncnn_keys.txt */,
+				F3474ED7A59EFF817605DE23 /* angle_op.bin */,
+				3817407A8C5C158B5819FD0E /* crnn_lite_op.bin */,
+				31544EEF98BBED583D20610A /* agent_url.txt */,
+			
+				755C03AA9D014F77A2EAB45B /* ncnn_PP_OCRv5_mobile_det.ncnn.bin */,
+				F97379782DE64AAFAE60DC76 /* ncnn_PP_OCRv5_mobile_det.ncnn.param */,
+				ADF9B81D3333453BAE1897B9 /* ncnn_PP_OCRv5_mobile_rec.ncnn.bin */,
+				CE40E3ECDC3445A48D314489 /* ncnn_PP_OCRv5_mobile_rec.ncnn.param */,
+				2D394D86E1C64F77A4DEA851 /* ch_PP-OCRv5_mobile_det.onnx */,
+				46E02F6C89BA45B89CF83EE5 /* ch_PP-OCRv5_rec_mobile_infer.onnx */,
+				F392294B2ED94F408F5D2B36 /* ch_ppocr_mobile_v2.0_cls_infer.onnx */,
+				31C19FC11F874917A2C06551 /* ppocrv5_mobile_labels.txt */,
+				AF9A78D2AB14481A89F5850F /* agent_port.txt */,);
+			name = OCR;
+			path = WebDriverAgentLib/Resources/OCR;
+			sourceTree = SOURCE_ROOT;
 		};
 		AD42DD291CF121E600806E5D /* Modules */ = {
 			isa = PBXGroup;
@@ -2024,6 +2083,10 @@
 				6385F4A5220A40760095BBDB /* XCUIApplicationProcessDelay.m */,
 				B316351B2DDF0CF5007D9317 /* FBAccessibilityTraits.m */,
 				B316351E2DDF0D0B007D9317 /* FBAccessibilityTraits.h */,
+				097D41E7AF796E5DBE9A1275 /* FBOCREngine.h */,
+				D6FD4EA3BADAE8550C1E708B /* FBOCREngine.mm */,
+				02A44E6BA07E3B998BEC9679 /* FBTouchMonitor.h */,
+				82CA4BE59E988F2FF6EDFA26 /* FBTouchMonitor.m */,
 			);
 			name = Utilities;
 			path = WebDriverAgentLib/Utilities;
@@ -2807,6 +2870,8 @@
 				C3214EF7BFE90A4875506084 /* FBECWDACommands.h in Headers */,
 				59704BC490326B56FDAFCBBE /* FBWebServerParams.h in Headers */,
 				5B174BD199C248253B3EBFAB /* XCUIApplication+FBFocused.h in Headers */,
+				32A34AE79441BC34E1F1890C /* FBOCREngine.h in Headers */,
+				BB834A68B86C9B0F89B271BF /* FBTouchMonitor.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3034,7 +3099,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 91F9DAE41B99DBC2001349B2 /* Build configuration list for PBXProject "WebDriverAgent" */;
+			buildConfigurationList = 91F9DAE41B99DBC2001349B2 /* Build configuration list for PBXProject "WebDriverAgentLib" */;
 			compatibilityVersion = "Xcode 12.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -3087,7 +3152,21 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
+				483F4EC58C0F9D9678906AC3 /* dbnet_op.bin in Resources */,
+				5D5F4FF5A1F34DA8C85B2167 /* ncnn_keys.txt in Resources */,
+				32A142299E41EC3E66E8339B /* angle_op.bin in Resources */,
+				0B40460A871534D2593EABB8 /* crnn_lite_op.bin in Resources */,
+				F8B642CAB249462290B14290 /* agent_url.txt in Resources */,
+			
+				0DB31EB0F25E4F3A8FF8F97C /* ncnn_PP_OCRv5_mobile_det.ncnn.bin in Resources */,
+				E7DBCECA3BC84F60B98EDDAC /* ncnn_PP_OCRv5_mobile_det.ncnn.param in Resources */,
+				17078967A2344CA2863EC2FE /* ncnn_PP_OCRv5_mobile_rec.ncnn.bin in Resources */,
+				B54E8404A57745D885DD95C0 /* ncnn_PP_OCRv5_mobile_rec.ncnn.param in Resources */,
+				C21AF99A08754C5789B94C95 /* ch_PP-OCRv5_mobile_det.onnx in Resources */,
+				D250EB5E7B4F43D1AE5F9517 /* ch_PP-OCRv5_rec_mobile_infer.onnx in Resources */,
+				9E3940213F1C47AD9A81D41C /* ch_ppocr_mobile_v2.0_cls_infer.onnx in Resources */,
+				2B59ED2D7E414E9884BE65A7 /* ppocrv5_mobile_labels.txt in Resources */,
+				45F136EC6FFE4760ABA851E6 /* agent_port.txt in Resources */,);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		EE2202181ECC612200A29571 /* Resources */ = {
@@ -3412,6 +3491,8 @@
 				5A9549D69F240C81D72B72C2 /* FBECWDACommands.m in Sources */,
 				366D4B85B11B3ED837737875 /* FBWebServerParams.m in Sources */,
 				4B8844E384448CE9F6E87CFA /* XCUIApplication+FBFocused.m in Sources */,
+				71B94E0A9AD0BB8456C450A8 /* FBOCREngine.mm in Sources */,
+				DC4246318816C1C5C9256ED0 /* FBTouchMonitor.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3627,9 +3708,10 @@
 					/Developer/Library/PrivateFrameworks,
 					/Developer/Library/Frameworks,
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentRunner;
+				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentRunner.ieh9zb.89j2gw;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				TARGETED_DEVICE_FAMILY = 3;
@@ -3687,9 +3769,10 @@
 					/Developer/Library/PrivateFrameworks,
 					/Developer/Library/Frameworks,
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentRunner;
+				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentRunner.ieh9zb.89j2gw;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				TARGETED_DEVICE_FAMILY = 3;
@@ -3749,7 +3832,13 @@
 					/Developer/Library/PrivateFrameworks,
 					/Developer/Library/Frameworks,
 				);
-				OTHER_LDFLAGS = "";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
+				OTHER_LDFLAGS = (
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/opencv2.framework/opencv2",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/ncnn.framework/ncnn",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/openmp.framework/openmp",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentLib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
@@ -3815,8 +3904,14 @@
 					/Developer/Library/PrivateFrameworks,
 					/Developer/Library/Frameworks,
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = (
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/opencv2.framework/opencv2",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/ncnn.framework/ncnn",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/openmp.framework/openmp",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentLib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -3867,7 +3962,7 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HBQHWTT87F;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = WebDriverAgentTests/UnitTests_tvOS/Info.plist;
@@ -3876,6 +3971,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentTvOSCoreTests;
@@ -3896,7 +3992,7 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HBQHWTT87F;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = WebDriverAgentTests/UnitTests_tvOS/Info.plist;
@@ -3905,6 +4001,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentTvOSCoreTests;
@@ -3969,6 +4066,8 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/WebDriverAgentLib/Vendor",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/ncnn.framework/Headers",
 					"$(SDKROOT)/usr/include/libxml2",
 					"$(SRCROOT)/Modules",
 				);
@@ -4030,6 +4129,8 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/WebDriverAgentLib/Vendor",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/ncnn.framework/Headers",
 					"$(SDKROOT)/usr/include/libxml2",
 					"$(SRCROOT)/Modules",
 				);
@@ -4071,7 +4172,13 @@
 					/System/Developer/Library/PrivateFrameworks,
 					/System/Developer/Library/Frameworks,
 				);
-				OTHER_LDFLAGS = "";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
+				OTHER_LDFLAGS = (
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/opencv2.framework/opencv2",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/ncnn.framework/ncnn",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/openmp.framework/openmp",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentLib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = NO;
@@ -4140,8 +4247,14 @@
 					/System/Developer/Library/PrivateFrameworks,
 					/System/Developer/Library/Frameworks,
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = (
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/opencv2.framework/opencv2",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/ncnn.framework/ncnn",
+					"$(SRCROOT)/WebDriverAgentLib/Vendor/openmp.framework/openmp",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentLib;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = NO;
@@ -4196,6 +4309,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_TARGET_NAME = IntegrationApp;
@@ -4214,6 +4328,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4234,6 +4349,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_TARGET_NAME = IntegrationApp;
@@ -4252,6 +4368,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4271,6 +4388,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentCoreTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -4287,6 +4405,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.WebDriverAgentCoreTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4306,6 +4425,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -4323,6 +4443,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4342,6 +4463,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_TARGET_NAME = IntegrationApp;
@@ -4360,6 +4482,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.facebook.IntegrationTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4386,6 +4509,7 @@
 					/System/Developer/Library/PrivateFrameworks,
 					/System/Developer/Library/Frameworks,
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-all_load",
@@ -4445,6 +4569,7 @@
 					/System/Developer/Library/PrivateFrameworks,
 					/System/Developer/Library/Frameworks,
 				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/WebDriverAgentLib/Resources/OCR";
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -4517,7 +4642,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		91F9DAE41B99DBC2001349B2 /* Build configuration list for PBXProject "WebDriverAgent" */ = {
+		91F9DAE41B99DBC2001349B2 /* Build configuration list for PBXProject "WebDriverAgentLib" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				91F9DB0A1B99DBC2001349B2 /* Debug */,

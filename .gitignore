@@ -2,6 +2,8 @@
 build/
 DerivedData/
 *.ipa
+IOS资源/
+ipa/
 
 # Xcode
 *.xcuserstate
@@ -55,3 +57,13 @@ wda_log.txt
 *.bak
 *.corrupted
 project.pbxproj.corrupted
+
+# Large binary frameworks (exceed GitHub 100MB limit)
+# Download separately or use Git LFS
+WebDriverAgentLib/Vendor/opencv2.framework/Versions/A/opencv2
+WebDriverAgentLib/Vendor/ncnn.framework/Versions/A/ncnn
+WebDriverAgentLib/Vendor/openmp.framework/Versions/A/openmp
+
+# OCR models (large binary files)
+WebDriverAgentLib/Resources/OCR/*.bin
+WebDriverAgentLib/Resources/OCR/*.onnx
